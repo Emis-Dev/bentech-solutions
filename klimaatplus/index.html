@@ -48,6 +48,8 @@
   }
   </script>
   <link rel="stylesheet" href="/improvements.css?v=improvements-20261013">
+  <link rel="alternate" type="text/markdown" href="https://klimaatplus.bentechsolutions.be/index.md">
+  <link rel="describedby" type="text/plain" href="https://klimaatplus.bentechsolutions.be/llms.txt">
 </head>
 <body data-service="klimaatplus" class="service-page-body theme-klimaatplus">
   <!-- Cross-Brand Navigation Bar -->
@@ -277,7 +279,12 @@
             </p>
           </div>
 
-          <form id="klimaatForm" class="brand-contact-form" onsubmit="handleBrandFormSubmit(event, 'KlimaatPlus')" style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div style="text-align: left; margin: 0 0 1.25rem; overflow-wrap: anywhere;">
+            <h3 style="font-size: 1.05rem; margin-bottom: .4rem;">Hoe vraag ik een offerte aan voor airco of een warmtepomp?</h3>
+            <p>Vul het formulier in en kies WhatsApp of e-mail. Controleer uw bericht en druk in die app zelf op verzenden.</p>
+            <p>Lukt het niet? <a href="tel:+32486328645">Bel +32 486 32 86 45</a> of <a href="mailto:info@bentechsolutions.be">mail BenTech</a>.</p>
+          </div>
+          <form id="klimaatForm" class="brand-contact-form" method="post" data-handoff="KlimaatPlus" style="display: flex; flex-direction: column; gap: 1.25rem;">
             <input type="hidden" name="brand" value="KlimaatPlus">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
               <div>
@@ -315,11 +322,11 @@
               <label for="location">Postcode of gemeente *</label>
               <input id="location" name="location" type="text" autocomplete="address-level2" required maxlength="100" placeholder="Bijvoorbeeld 2000 Antwerpen" style="display:block;width:100%;padding:.85rem 1rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#090d16;font-family:inherit;box-sizing:border-box;">
             </div>
-            <button type="submit" class="btn-brand-primary" style="justify-content: center; width: 100%; font-size: 1.05rem; padding: 1rem;">
+            <button type="submit" disabled data-await-handoff class="btn-brand-primary" style="justify-content: center; width: 100%; font-size: 1.05rem; padding: 1rem;">
               <i data-lucide="send" class="icon-sm"></i>Open aanvraag in WhatsApp
             </button>
 
-            <button type="submit" data-channel="email" class="btn btn-outline contact-secondary">Open aanvraag in e-mail</button>
+            <button type="submit" disabled data-await-handoff data-channel="email" class="btn btn-outline contact-secondary">Open aanvraag in e-mail</button>
             <p class="form-handoff-note">Uw bericht staat klaar in WhatsApp of uw mailprogramma. Controleer het en druk daar zelf op verzenden. BenTech ontvangt pas daarna uw aanvraag. Bij spoed belt u rechtstreeks.</p>
           </form>
         </div>
@@ -400,7 +407,7 @@
     </div>
   </aside>
 
-  <script src="/contact.js?v=improvements-20261013"></script>
+  <script src="/contact.js?v=aanvraag-20261231"></script>
   <script src="/brand-vanta.js?v=vanta-align-20260908c" defer></script>
 </body>
 </html>

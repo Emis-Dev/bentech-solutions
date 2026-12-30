@@ -39,6 +39,8 @@
 
   <link rel="stylesheet" href="style.css?v=improvements-20261013">
   <link rel="stylesheet" href="/improvements.css?v=improvements-20261013">
+  <link rel="alternate" type="text/markdown" href="https://bentechsolutions.be/index.md">
+  <link rel="describedby" type="text/plain" href="https://bentechsolutions.be/llms.txt">
 </head>
 <body>
 
@@ -603,7 +605,12 @@
           <p>Kies tussen dringende depannage of een vrijblijvende offerteaanvraag. Mailt u liever? <a href="mailto:info@bentechsolutions.be" class="contact-email-inline">info@bentechsolutions.be</a></p>
         </div>
 
-        <div class="form-tabs" role="group" aria-label="Soort aanvraag">
+        <div style="text-align: left; margin: 0 0 1.25rem; overflow-wrap: anywhere;">
+            <h3 style="font-size: 1.05rem; margin-bottom: .4rem;">Hoe vraag ik een offerte aan bij BenTech?</h3>
+            <p>Vul het formulier in en kies WhatsApp of e-mail. Controleer uw bericht en druk in die app zelf op verzenden.</p>
+            <p>Lukt het niet? <a href="tel:+32486328645">Bel +32 486 32 86 45</a> of <a href="mailto:info@bentechsolutions.be">mail BenTech</a>.</p>
+          </div>
+          <div class="form-tabs" role="group" aria-label="Soort aanvraag">
           <button class="tab-btn" id="tabEmergencyBtn" type="button" aria-pressed="false" aria-controls="tabEmergency" onclick="switchTab('emergency')">
             <i data-lucide="siren" class="icon-sm"></i> Dringende Depannage
           </button>
@@ -626,7 +633,7 @@
             </div>
           </div>
 
-          <form class="contact-form" id="emergencyForm" onsubmit="handleFormSubmit(event, 'spoed')">
+          <form class="contact-form" id="emergencyForm" method="post" data-handoff="spoed">
             <div class="form-grid">
               <div class="form-group">
                 <label for="em-name">Uw Naam *</label>
@@ -645,17 +652,17 @@
                 <textarea id="em-issue" name="message" maxlength="1000" rows="3" required placeholder="Zekering springt telkens uit, geen stroom meer in de keuken..."></textarea>
               </div>
             </div>
-            <button type="submit" class="btn btn-lg btn-emerald form-submit-btn">
+            <button type="submit" disabled data-await-handoff class="btn btn-lg btn-emerald form-submit-btn">
               <i data-lucide="send" class="icon-sm"></i> Open aanvraag in WhatsApp
             </button>
-            <button type="submit" data-channel="email" class="btn btn-outline contact-secondary">Open aanvraag in e-mail</button>
+            <button type="submit" disabled data-await-handoff data-channel="email" class="btn btn-outline contact-secondary">Open aanvraag in e-mail</button>
             <p class="form-handoff-note">Kies WhatsApp of e-mail. Uw bericht wordt ingevuld; controleer het en druk daar zelf op verzenden. BenTech ontvangt pas daarna uw aanvraag.</p>
           </form>
         </div>
 
         <!-- Quote Tab -->
         <div class="tab-content active" id="tabQuote">
-          <form class="contact-form" id="quoteForm" onsubmit="handleFormSubmit(event, 'offerte')">
+          <form class="contact-form" id="quoteForm" method="post" data-handoff="offerte">
             <div class="form-grid">
               <div class="form-group">
                 <label for="q-name">Uw Naam *</label>
@@ -694,10 +701,10 @@
                 <textarea id="q-details" name="message" maxlength="1000" rows="4" placeholder="Vertel ons meer over het probleem, de gewenste werken of timing..."></textarea>
               </div>
             </div>
-            <button type="submit" class="btn btn-lg btn-emerald form-submit-btn">
+            <button type="submit" disabled data-await-handoff class="btn btn-lg btn-emerald form-submit-btn">
               <i data-lucide="send" class="icon-sm"></i> Open aanvraag in WhatsApp
             </button>
-            <button type="submit" data-channel="email" class="btn btn-outline contact-secondary">Open aanvraag in e-mail</button>
+            <button type="submit" disabled data-await-handoff data-channel="email" class="btn btn-outline contact-secondary">Open aanvraag in e-mail</button>
             <p class="form-handoff-note">Kies WhatsApp of e-mail. Uw bericht wordt ingevuld; controleer het en druk daar zelf op verzenden. BenTech ontvangt pas daarna uw aanvraag.</p>
           </form>
         </div>
@@ -838,7 +845,7 @@
     </div>
   </aside>
 
-  <script src="/contact.js?v=improvements-20261013"></script>
+  <script src="/contact.js?v=aanvraag-20261231"></script>
   <script src="main.js?v=improvements-20261013"></script>
 </body>
 </html>

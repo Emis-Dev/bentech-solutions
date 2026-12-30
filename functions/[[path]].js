@@ -19,6 +19,10 @@ export async function onRequest(context) {
   const response = await routeRequest(context, url);
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
+  if (/\/(?:index\.md|llms\.txt)$/.test(url.pathname) && response.status === 200) {
+    headers.set('Content-Type', url.pathname.endsWith('.md') ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8');
+    headers.set('X-Robots-Tag', 'noindex, follow');
+  }
   if (url.hostname.endsWith('.pages.dev') || /^\/test(?:\/|$)/.test(url.pathname)) {
     headers.set('X-Robots-Tag', 'noindex, follow');
   }
@@ -85,6 +89,18 @@ async function routeRequest(context, url) {
   // sitemap otherwise needs separate Search Console ownership evidence.
   const publicBrand = hostname.endsWith('.bentechsolutions.be')
     ? brandSubdomainMap[hostname.split('.')[0]]?.slice(1) : null;
+  // Only serve the generated text assets for the requested host. No source docs.
+  if (/\.(?:md|mdx)$|\/llms\.txt$/i.test(publicPath)) {
+    const preview = hostname.endsWith('.pages.dev');
+    const root = preview || hostname === 'bentechsolutions.be';
+    const allowed = ((publicBrand || root) && /^\/(?:llms\.txt|index\.md)$/.test(publicPath)) ||
+      (root && /^\/(?:over-ons|elektrische-installaties)\/index\.md$/.test(publicPath)) ||
+      (preview && /^\/(?:laadplus|solarplus|batteryplus|klimaatplus|serviceplus)\/(?:llms\.txt|index\.md)$/.test(publicPath));
+    if (!allowed || publicPath !== url.pathname) return new Response('Pagina niet gevonden', {status: 404});
+    const asset = new URL((publicBrand ? '/' + publicBrand : '') + publicPath, url);
+    return context.env.ASSETS.fetch(asset);
+  }
+
   if (url.pathname === '/sitemap.xml' || url.pathname === '/robots.txt') {
     const canonicalHost = publicBrand ? `${publicBrand}.bentechsolutions.be` : 'bentechsolutions.be';
     if (url.pathname === '/robots.txt') {
@@ -93,7 +109,7 @@ async function routeRequest(context, url) {
       });
     }
     const paths = publicBrand ? ['/'] : ['/', '/elektrische-installaties/', '/over-ons/'];
-    const urls = paths.map(path => `<url><loc>https://${canonicalHost}${path}</loc><lastmod>2026-10-13</lastmod></url>`).join('');
+    const urls = paths.map(path => `<url><loc>https://${canonicalHost}${path}</loc><lastmod>2026-12-31</lastmod></url>`).join('');
     return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`, {
       headers: { 'Content-Type': 'application/xml; charset=utf-8' }
     });
