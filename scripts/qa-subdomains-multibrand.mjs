@@ -81,7 +81,7 @@ for (const brand of brands) {
   // Form presence with brand tag and WhatsApp handler
   assert.match(html, new RegExp(`name="brand" value="${brand.name}`), `${brand.name}: form missing brand identification input`);
   assert.doesNotMatch(html, /formspree\.io/, `${brand.name}: must NOT contain dummy formspree.io endpoint`);
-  assert.match(html, /onsubmit="handleBrandFormSubmit\(event,/, `${brand.name}: missing handleBrandFormSubmit handler`);
+  assert.match(html, new RegExp('method="post" data-handoff="' + brand.name), `${brand.name}: missing handleBrandFormSubmit handler`);
 
   // Mobile Sticky Bar
   assert.match(html, /class="mobile-sticky-bar"/, `${brand.name}: missing mobile-sticky-bar`);
