@@ -49,8 +49,6 @@
   }
   </script>
   <link rel="stylesheet" href="/improvements.css?v=improvements-20261013">
-  <link rel="alternate" type="text/markdown" href="https://serviceplus.bentechsolutions.be/index.md">
-  <link rel="describedby" type="text/plain" href="https://serviceplus.bentechsolutions.be/llms.txt">
 </head>
 <body data-service="serviceplus" class="service-page-body theme-serviceplus">
   <!-- Cross-Brand Navigation Bar -->
@@ -327,12 +325,7 @@
             </p>
           </div>
 
-          <div style="text-align: left; margin: 0 0 1.25rem; overflow-wrap: anywhere;">
-            <h3 style="font-size: 1.05rem; margin-bottom: .4rem;">Hoe meld ik een stroompanne?</h3>
-            <p>Bel bij spoed rechtstreeks. Vul het formulier in en kies WhatsApp of e-mail. Controleer uw bericht en druk in die app zelf op verzenden.</p>
-            <p>Lukt het niet? <a href="tel:+32486328645">Bel +32 486 32 86 45</a> of <a href="mailto:info@bentechsolutions.be">mail BenTech</a>.</p>
-          </div>
-          <form id="serviceForm" class="brand-contact-form" method="post" data-handoff="ServicePlus 24/7" style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <form id="serviceForm" class="brand-contact-form" onsubmit="handleBrandFormSubmit(event, 'ServicePlus 24/7')" style="display: flex; flex-direction: column; gap: 1.25rem;">
             <input type="hidden" name="brand" value="ServicePlus 24/7">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
               <div>
@@ -366,11 +359,11 @@
             </div>
 
             <div class="form-group"><label for="email">E-mailadres *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="uwnaam@voorbeeld.be" style="display:block;width:100%;padding:.85rem 1rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#090d16;font-family:inherit;box-sizing:border-box;"></div>
-            <button type="submit" disabled data-await-handoff class="btn-brand-primary btn-emergency-pulse" style="justify-content: center; width: 100%; font-size: 1.05rem; padding: 1rem;">
+            <button type="submit" class="btn-brand-primary btn-emergency-pulse" style="justify-content: center; width: 100%; font-size: 1.05rem; padding: 1rem;">
               <i data-lucide="alert-triangle" class="icon-sm"></i>Open melding in WhatsApp
             </button>
 
-            <button type="submit" disabled data-await-handoff data-channel="email" class="btn btn-outline contact-secondary">Open aanvraag in e-mail</button>
+            <button type="submit" data-channel="email" class="btn btn-outline contact-secondary">Open aanvraag in e-mail</button>
             <p class="form-handoff-note">Uw bericht staat klaar in WhatsApp of uw mailprogramma. Controleer het en druk daar zelf op verzenden. BenTech ontvangt pas daarna uw aanvraag. Bij spoed belt u rechtstreeks.</p>
           </form>
         </div>
@@ -451,7 +444,7 @@
     </div>
   </aside>
 
-  <script src="/contact.js?v=aanvraag-20261231"></script>
+  <script src="/contact.js?v=improvements-20261013"></script>
   <script src="/brand-vanta.js?v=vanta-align-20260908c" defer></script>
 </body>
 </html>

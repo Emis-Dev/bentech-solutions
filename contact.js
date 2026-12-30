@@ -65,12 +65,9 @@
       fallback.rel = 'noopener noreferrer';
     }
     fallback.textContent = channel === 'email' ? 'Gebruik WhatsApp' : 'Gebruik e-mail';
-    const phone = document.createElement('a');
-    phone.href = 'tel:+32486328645';
-    phone.textContent = 'Bel +32 486 32 86 45';
     status.replaceChildren(
       `Uw bericht staat klaar. Controleer het in ${channel === 'email' ? 'uw mailprogramma' : 'WhatsApp'} en druk daar op verzenden. BenTech heeft uw aanvraag nog niet ontvangen. `,
-      retry, ' of ', fallback, '. Lukt het niet? ', phone, '.'
+      retry, ' of ', fallback, '. Lukt het niet? Bel +32 486 32 86 45.'
     );
     status.focus({ preventScroll: true });
     // This is a handoff, never a confirmed lead or sale. No personal data in events.
@@ -92,18 +89,6 @@
   window.handleBrandFormSubmit = (event, brand) => handoff(event, brand);
   window.handleFormSubmit = (event, type) => handoff(event,
     type === 'spoed' ? 'Elektrische depannage' : document.getElementById('q-service').value);
-
-  // A slow or missing script must never put form data in the URL.
-  // Leave the native submit buttons disabled until a handler is installed.
-  for (const form of document.querySelectorAll('form[data-handoff]')) {
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const type = form.dataset.handoff;
-      if (type === 'spoed' || type === 'offerte') window.handleFormSubmit(event, type);
-      else window.handleBrandFormSubmit(event, type);
-    });
-    for (const button of form.querySelectorAll('[data-await-handoff]')) button.disabled = false;
-  }
 
   document.addEventListener('DOMContentLoaded', () => {
     window.initBenTechMobileMenu();
